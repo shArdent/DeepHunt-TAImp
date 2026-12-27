@@ -14,7 +14,7 @@ class GraphSAGEEncoder(nn.Module):
         self.dropout = nn.Dropout(dropout)
         hidden_feats = hidden_feats if num_layers > 1 else out_feats
         self.input_conv = dgl.nn.GraphConv(in_feats, hidden_feats, norm=norm)
-        self.convs = []
+        self.convs = nn.ModuleList()
         for _ in range(num_layers - 2):
             self.convs.append(dgl.nn.GraphConv(hidden_feats, hidden_feats, norm=norm))
         if num_layers > 1:
@@ -41,7 +41,7 @@ class GraphSAGEDecoder(nn.Module):
         self.dropout = nn.Dropout(dropout)
         hidden_feats = hidden_feats if num_layers > 1 else out_feats
         self.input_conv = dgl.nn.GraphConv(in_feats, hidden_feats)
-        self.convs = []
+        self.convs = nn.ModuleList()
         for _ in range(num_layers - 2):
             self.convs.append(dgl.nn.GraphConv(hidden_feats, hidden_feats))
         if num_layers > 1:

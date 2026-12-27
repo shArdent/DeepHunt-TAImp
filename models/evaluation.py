@@ -24,14 +24,16 @@ def test(model, samples, node_hash, feat_span):
 def fd_test(test_cases, fd_model, samples, node_hash, window_size):
     fd_test_df = test_cases.copy(deep=True).reset_index(drop=True)
     dataloader = iter(get_feedback_samples(test_cases, samples, node_hash, window_size, batch_size=1))
-    for case_id in range(len(fd_test_df)):
-        batched_graphs,  batched_feats, _ = next(dataloader)
-        scores = fd_model(batched_graphs, batched_feats).tolist()
+    fd_model.eval()
+    with torch.no_grad():
+        for case_id in range(len(fd_test_df)):
+            batched_graphs,  batched_feats, _ = next(dataloader)
+            scores = fd_model(batched_graphs, batched_feats).tolist()
 
-        final_score_map = {i: scores[i] for i in range(len(scores))}
-        ranks = sorted([(node, final_score_map[node_hash[node]]) for node in node_hash], key=lambda x: x[1], reverse=True)
-        for i in range(len(ranks)):
-            fd_test_df.loc[case_id, f'Top{i+1}'] = '%s:%s' % ranks[i]
+            final_score_map = {i: scores[i] for i in range(len(scores))}
+            ranks = sorted([(node, final_score_map[node_hash[node]]) for node in node_hash], key=lambda x: x[1], reverse=True)
+            for i in range(len(ranks)):
+                fd_test_df.loc[case_id, f'Top{i+1}'] = '%s:%s' % ranks[i]
     return fd_test_df
 
 # train the feedback model and evaluate the model
@@ -39,15 +41,14 @@ def get_eval_df(model, cases, samples, config):
     res_dict = dict()
     node_hash, _, _ = load_init(config['path']['graph_dir'])
     fd_num = config['feedback']['sample_num']
-    test_index = -int(len(cases) * 0.7) # split the test set
+    n_cases = len(cases)
     if isinstance(fd_num, int):
-        fd_cases, test_cases = cases.iloc[: fd_num], cases.iloc[test_index: ]
+        split_pos = fd_num
     elif isinstance(fd_num, float) and (0 < fd_num < 1):
-        n_cases = len(cases)
         split_pos = int(n_cases * fd_num)
-        fd_cases, test_cases = cases.iloc[: split_pos], cases.iloc[test_index: ]
     else:
         raise Exception('invalid sample_num')
+    fd_cases, test_cases = cases.iloc[:split_pos], cases.iloc[split_pos:]
     print('feedback sample nums: %s; test sample nums: %s' % (len(fd_cases), len(test_cases)))
     
     print('Using the naive model / the model with default scorer for evaluation.')

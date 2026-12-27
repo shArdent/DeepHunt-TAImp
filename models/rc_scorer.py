@@ -87,7 +87,16 @@ class FdModel(nn.Module):
         self.scorer = RCScorer(window_size, in_feats, out_feats)
     
     def forward(self, g, feats):
-        loss_series = torch.mean(self.mse(self.gae(g, feats), feats), dim=-1)
+        gae_requires_grad = any(param.requires_grad for param in self.gae.parameters())
+        if gae_requires_grad:
+            recon = self.gae(g, feats)
+        else:
+            was_training = self.gae.training
+            self.gae.eval()
+            with torch.no_grad():
+                recon = self.gae(g, feats)
+            self.gae.train(was_training)
+        loss_series = torch.mean(self.mse(recon, feats), dim=-1)
         h = self.scorer(g, loss_series)
         return h
 
@@ -123,6 +132,9 @@ def feedback(model, cases, samples, node_hash, config):
     if config['frozen']:
         for param in model.parameters():
             param.requires_grad = False
+        model.eval()
+    else:
+        model.train()
     model.mask_rate = config['mask_rate']
     fd_model = FdModel(model, config['window_size'], 2, 1)
     criterion = RankingLoss(rank_range=samples[0][1].num_nodes())
