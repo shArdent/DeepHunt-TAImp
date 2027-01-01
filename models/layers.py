@@ -1,3 +1,4 @@
+import math
 import os
 import dgl
 import numpy as np
@@ -198,6 +199,34 @@ class ModalLoss(nn.Module):
             loss = self.mse(inputs[start: end + 1], targets[start: end + 1])
             h += loss
         return h
+
+
+# Adaptive ModalLoss: homoscedastic uncertainty weighting per modality span
+# (Kendall et al.). At initialization log_vars == 0, so exp(-log_vars) == 1
+# and the weighted MSE part matches the original ModalLoss.
+class AdaptiveModalLoss(nn.Module):
+    def __init__(self, feat_span, clamp_min=-3.0, clamp_max=3.0):
+        super(AdaptiveModalLoss, self).__init__()
+        self.mse = nn.MSELoss()
+        self.feat_span = feat_span
+        self.clamp_min = clamp_min
+        self.clamp_max = clamp_max
+        self.log_vars = nn.Parameter(torch.zeros(len(feat_span)))
+
+    def forward(self, inputs, targets):
+        h = 0
+        for m, (start, end) in enumerate(self.feat_span):
+            span_loss = self.mse(inputs[:, start: end + 1], targets[:, start: end + 1])
+            s_m = torch.clamp(self.log_vars[m], self.clamp_min, self.clamp_max)
+            h = h + torch.exp(-s_m) * span_loss + s_m
+        return h
+
+    def get_weights(self):
+        clamped = torch.clamp(
+            self.log_vars.detach().cpu(), self.clamp_min, self.clamp_max
+        )
+        return [math.exp(-float(value)) for value in clamped]
+
 
 # Loss_version_2
 # for feedback.
