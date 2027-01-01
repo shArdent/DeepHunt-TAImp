@@ -1,0 +1,18 @@
+Experiment A local verification environment
+Date: 2027-01-01 (UTC+07:00)
+Command: python verification/verify_exp_a.py
+Platform: Windows (local CPU verification only)
+Python: 3.9.13
+torch: 2.2.2+cpu
+DGL: 2.2.1
+NumPy: 1.26.4
+PyYAML: 6.0.3
+tqdm: 4.70.1
+torchdata: 0.7.1
+pydantic: 2.13.5
+pandas: 2.3.3
+scipy: 1.13.1
+
+Note: this is a temporary local environment used to execute the lightweight
+unit verification. It is not the training environment for the five-run
+benchmark; that environment will be recorded per run under runs/.
