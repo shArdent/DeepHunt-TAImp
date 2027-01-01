@@ -10,8 +10,9 @@ entries. Times are local (UTC+07:00) unless stated otherwise.
 | 3 | 2027-01-01 13:35 | Verifikasi lokal | `6463d59` (working tree) | `python verification/verify_exp_a.py`: **all 5 checks PASS**. Stdout: `verification_stdout.txt`; environment: `verification_environment.txt`. |
 | 4 | 2027-01-01 13:37:14 | Commit implementasi | `6463d597fa6b4f87a83d86a00cda8834d8ca7941` | `feat: add adaptive modal loss for GAE pretraining`. File: `models/layers.py`, `models/train.py`. |
 | 5 | 2027-01-01 13:37:21 | Commit verifikasi | `9953a562a9aa3e872e302a803c6dd4508c6e0de0` | `test: verify adaptive modal loss behavior`. File: `verification/verify_exp_a.py` dan artefak stdout/environment. |
-| 6 | 2027-01-01 | Dokumentasi eksperimen | commit dokumentasi | Narrative `docs/experiments/EXP-A-adaptive-modalloss.md`; indeks artefak, CSV, dan log ini ditambahkan. |
-| 7 | — | Training lima run D1/D2 | — | **Belum dijalankan.** Menunggu persetujuan setelah review diff dan hasil verifikasi. Belum ada angka performa yang dicatat. |
+| 6 | 2027-01-01 | Dokumentasi eksperimen | `1cdef01abf1c2bb58cbf67a4167b5857872daae3` | `docs: record experiment A protocol and history`. Narrative `docs/experiments/EXP-A-adaptive-modalloss.md`; indeks artefak, CSV, dan log ini ditambahkan. |
+| 7 | 2027-01-01 13:38:33 | Encoding stdout diperbaiki | `b7c7149f0f7a2bec0922b643f89ff9c88216e5fb` | `fix: store verification stdout as UTF-8 text`. Isi stdout sama; file diubah dari UTF-16 menjadi teks UTF-8 agar diff dapat dibaca. |
+| 8 | — | Training lima run D1/D2 | — | **Belum dijalankan.** Menunggu persetujuan setelah review diff dan hasil verifikasi. Belum ada angka performa yang dicatat. |
 
 ## Aturan untuk entri training berikutnya
 
