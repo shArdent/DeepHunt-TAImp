@@ -1,0 +1,77 @@
+=== Experiment B D1 run_2 ===
+Device: cuda
+GPU: Tesla T4
+torch: 2.4.0+cu121 | dgl: 2.4.0+cu121 | numpy: 1.26.4
+Output dir: /content/DeepHunt-TAImp/res_colab_exp_b/D1/run_2
+Config: mask_mode=per_instance, mask_rate=0.3, dropout=0.1, seed=-1
+Training config: train_samples_num='whole', gae_epochs=1000, feedback_epochs=5, aug_multiple=3
+load samples.
+train samples num: 3714, aug_multiple: 3
+epoch 0 loss: 0.667576 masked_fraction: 0.299713
+epoch 1 loss: 0.502747 masked_fraction: 0.300042
+epoch 2 loss: 0.498595 masked_fraction: 0.300104
+epoch 3 loss: 0.492132 masked_fraction: 0.300081
+epoch 4 loss: 0.488728 masked_fraction: 0.300147
+epoch 5 loss: 0.485059 masked_fraction: 0.300004
+epoch 6 loss: 0.481757 masked_fraction: 0.299969
+epoch 7 loss: 0.478681 masked_fraction: 0.300018
+epoch 8 loss: 0.475742 masked_fraction: 0.300047
+epoch 9 loss: 0.474396 masked_fraction: 0.299997
+epoch 10 loss: 0.471625 masked_fraction: 0.300133
+epoch 11 loss: 0.470813 masked_fraction: 0.300075
+epoch 12 loss: 0.468220 masked_fraction: 0.300178
+epoch 13 loss: 0.467854 masked_fraction: 0.300022
+epoch 14 loss: 0.466412 masked_fraction: 0.300134
+epoch 15 loss: 0.465971 masked_fraction: 0.300094
+epoch 16 loss: 0.462479 masked_fraction: 0.300033
+epoch 17 loss: 0.462146 masked_fraction: 0.299873
+epoch 18 loss: 0.461916 masked_fraction: 0.300054
+epoch 19 loss: 0.461451 masked_fraction: 0.299883
+epoch 20 loss: 0.460114 masked_fraction: 0.299803
+epoch 21 loss: 0.459592 masked_fraction: 0.299866
+epoch 22 loss: 0.460552 masked_fraction: 0.300099
+epoch 23 loss: 0.458320 masked_fraction: 0.300082
+epoch 24 loss: 0.455795 masked_fraction: 0.300109
+epoch 25 loss: 0.454466 masked_fraction: 0.300468
+epoch 26 loss: 0.455366 masked_fraction: 0.300158
+epoch 27 loss: 0.454494 masked_fraction: 0.300077
+epoch 28 loss: 0.453002 masked_fraction: 0.299942
+epoch 29 loss: 0.453074 masked_fraction: 0.300193
+epoch 30 loss: 0.451924 masked_fraction: 0.300113
+epoch 31 loss: 0.451726 masked_fraction: 0.300209
+epoch 32 loss: 0.450953 masked_fraction: 0.300067
+epoch 33 loss: 0.450585 masked_fraction: 0.299952
+epoch 34 loss: 0.450588 masked_fraction: 0.299895
+epoch 35 loss: 0.449677 masked_fraction: 0.299936
+epoch 36 loss: 0.449075 masked_fraction: 0.299759
+epoch 37 loss: 0.448882 masked_fraction: 0.299948
+epoch 38 loss: 0.448080 masked_fraction: 0.299952
+epoch 39 loss: 0.447690 masked_fraction: 0.299996
+epoch 40 loss: 0.448200 masked_fraction: 0.299941
+epoch 41 loss: 0.447925 masked_fraction: 0.300094
+epoch 42 loss: 0.446819 masked_fraction: 0.299988
+epoch 43 loss: 0.445674 masked_fraction: 0.299857
+epoch 44 loss: 0.444997 masked_fraction: 0.300063
+epoch 45 loss: 0.445845 masked_fraction: 0.300159
+epoch 46 loss: 0.446407 masked_fraction: 0.299856
+epoch 47 loss: 0.443940 masked_fraction: 0.300126
+epoch 48 loss: 0.443548 masked_fraction: 0.300122
+epoch 49 loss: 0.444638 masked_fraction: 0.299824
+epoch 50 loss: 0.444676 masked_fraction: 0.300024
+epoch 51 loss: 0.442727 masked_fraction: 0.300009
+epoch 52 loss: 0.444215 masked_fraction: 0.299944
+epoch 53 loss: 0.443244 masked_fraction: 0.300037
+epoch 54 loss: 0.442424 masked_fraction: 0.300252
+epoch 55 loss: 0.444130 masked_fraction: 0.300031
+Early stopping after 57 epochs
+Masking config: mask_mode=per_instance mask_rate=0.3 dropout=0.1
+naive model trained. GAE training time: 99.1s
+feedback sample nums: 63; test sample nums: 147
+Using the naive model / the model with default scorer for evaluation.
+res_all:  [0.6599 0.7755 0.8299 0.8367 0.8776]
+Using the model with feedback for evaluation.
+Freeze the GAE parameters: True
+epoch 0 loss: 0.412336029112339
+res_all:  [0.6803 0.7891 0.8299 0.8503 0.8844]
+PASS_METRICS {"dataset": "D1", "run_index": 2, "mask_mode": "per_instance", "mask_rate": 0.3, "dropout": 0.1, "actual_masked_fraction_mean": 0.30003333135865257, "gae_epochs_done": 57, "feedback_epochs_done": 5, "naive": {"a_at_1": 0.6599, "a_at_3": 0.8299, "a_at_5": 0.8776, "avg_at_5": 0.79592, "recall_at_1_to_5": [0.6599, 0.7755, 0.8299, 0.8367, 0.8776]}, "feedback": {"a_at_1": 0.6803, "a_at_3": 0.8299, "a_at_5": 0.8844, "avg_at_5": 0.8068, "recall_at_1_to_5": [0.6803, 0.7891, 0.8299, 0.8503, 0.8844]}}
+Done. Artifacts in /content/DeepHunt-TAImp/res_colab_exp_b/D1/run_2

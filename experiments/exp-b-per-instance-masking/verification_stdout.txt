@@ -1,0 +1,7 @@
+=== Experiment B: per-instance masking verification ===
+[1/5] PASS - Masking rate accuracy and zero row/column rate: D1 per_instance=0.3004 zero_rows=0.0000 zero_cols=0.0000 legacy=0.5142; D2 per_instance=0.3003 zero_rows=0.0000 zero_cols=0.0000 legacy=0.5159
+[2/5] PASS - Legacy batch masking backward compatibility: D1 legacy_bitwise_equal=True; D2 legacy_bitwise_equal=True
+[3/5] PASS - mask_rate=0 is a no-op: mask_rate=0 returns the same object and bitwise-equal tensor
+[4/5] PASS - Dropout and mask_rate are decoupled: legacy_fallback=(dropout=0.3,mask=0.3); dropout=[0.1,0.2]; mask_rate=[0.2,0.5]
+[5/5] PASS - Config isolation and modal loss default: baseline hashes unchanged; D1 base=legacy/0.3 exp_b=per_instance/0.3/dropout0.1/loss_modal; D2 base=legacy/0.5 exp_b=per_instance/0.3/dropout0.1/loss_modal
+All 5 checks PASS.

@@ -1,0 +1,10 @@
+Experiment B local verification environment
+Date: 2027-01-01 (UTC+07:00)
+Command: python verification/verify_exp_b.py
+Platform: Windows (local CPU verification only)
+Python: 3.9.13
+torch: 2.2.2+cpu
+DGL: 2.2.1
+NumPy: 1.26.4
+PyYAML: 6.0.3
+tqdm: 4.70.1

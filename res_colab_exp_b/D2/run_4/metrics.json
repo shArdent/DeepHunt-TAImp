@@ -1,0 +1,75 @@
+{
+  "dataset": "D2",
+  "run_index": 4,
+  "run_id": "D2_run_4",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "torch": "2.4.0+cu121",
+  "dgl": "2.4.0+cu121",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "seed": -1,
+  "seed_was_applied": false,
+  "eval_feedback": false,
+  "mask_mode": "per_instance",
+  "mask_rate": 0.3,
+  "dropout": 0.1,
+  "actual_masked_fraction_mean": 0.29998028988797537,
+  "train_samples_num": 12297,
+  "gae_epochs_config": 1000,
+  "gae_epochs_done": 40,
+  "feedback_epochs_config": 50,
+  "feedback_epochs_done": 50,
+  "aug_multiple": 1,
+  "naive": {
+    "a_at_1": 0.5319,
+    "a_at_3": 0.8191,
+    "a_at_5": 0.9149,
+    "avg_at_5": 0.77658,
+    "recall_at_1_to_5": [
+      0.5319,
+      0.7447,
+      0.8191,
+      0.8723,
+      0.9149
+    ]
+  },
+  "feedback": {
+    "a_at_1": 0.766,
+    "a_at_3": 0.9149,
+    "a_at_5": 0.9468,
+    "avg_at_5": 0.8915,
+    "recall_at_1_to_5": [
+      0.766,
+      0.8936,
+      0.9149,
+      0.9362,
+      0.9468
+    ]
+  },
+  "res": {
+    "naive_res_all": [
+      0.5319,
+      0.7447,
+      0.8191,
+      0.8723,
+      0.9149
+    ],
+    "fd_res_all": [
+      0.766,
+      0.8936,
+      0.9149,
+      0.9362,
+      0.9468
+    ]
+  },
+  "avg5": {
+    "naive": 0.77658,
+    "fd": 0.8915
+  },
+  "timings_sec": {
+    "gae_train": 45.86,
+    "evaluate": 22.99,
+    "total": 68.85
+  }
+}

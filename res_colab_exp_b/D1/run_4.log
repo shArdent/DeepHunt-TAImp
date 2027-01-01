@@ -1,0 +1,74 @@
+=== Experiment B D1 run_4 ===
+Device: cuda
+GPU: Tesla T4
+torch: 2.4.0+cu121 | dgl: 2.4.0+cu121 | numpy: 1.26.4
+Output dir: /content/DeepHunt-TAImp/res_colab_exp_b/D1/run_4
+Config: mask_mode=per_instance, mask_rate=0.3, dropout=0.1, seed=-1
+Training config: train_samples_num='whole', gae_epochs=1000, feedback_epochs=5, aug_multiple=3
+load samples.
+train samples num: 3714, aug_multiple: 3
+epoch 0 loss: 0.968047 masked_fraction: 0.300088
+epoch 1 loss: 0.507677 masked_fraction: 0.300067
+epoch 2 loss: 0.502300 masked_fraction: 0.300036
+epoch 3 loss: 0.498582 masked_fraction: 0.299892
+epoch 4 loss: 0.494151 masked_fraction: 0.299869
+epoch 5 loss: 0.490977 masked_fraction: 0.300033
+epoch 6 loss: 0.486929 masked_fraction: 0.299811
+epoch 7 loss: 0.483460 masked_fraction: 0.300118
+epoch 8 loss: 0.482480 masked_fraction: 0.300119
+epoch 9 loss: 0.480876 masked_fraction: 0.300052
+epoch 10 loss: 0.479212 masked_fraction: 0.299793
+epoch 11 loss: 0.477951 masked_fraction: 0.299889
+epoch 12 loss: 0.476634 masked_fraction: 0.299952
+epoch 13 loss: 0.473423 masked_fraction: 0.300054
+epoch 14 loss: 0.473748 masked_fraction: 0.299987
+epoch 15 loss: 0.473211 masked_fraction: 0.299849
+epoch 16 loss: 0.472546 masked_fraction: 0.300190
+epoch 17 loss: 0.470679 masked_fraction: 0.300222
+epoch 18 loss: 0.469803 masked_fraction: 0.300197
+epoch 19 loss: 0.469284 masked_fraction: 0.299830
+epoch 20 loss: 0.468763 masked_fraction: 0.299863
+epoch 21 loss: 0.467256 masked_fraction: 0.300062
+epoch 22 loss: 0.466972 masked_fraction: 0.299861
+epoch 23 loss: 0.465272 masked_fraction: 0.300055
+epoch 24 loss: 0.463345 masked_fraction: 0.300296
+epoch 25 loss: 0.463383 masked_fraction: 0.299860
+epoch 26 loss: 0.463516 masked_fraction: 0.299793
+epoch 27 loss: 0.463175 masked_fraction: 0.299751
+epoch 28 loss: 0.461175 masked_fraction: 0.299824
+epoch 29 loss: 0.459560 masked_fraction: 0.299978
+epoch 30 loss: 0.460341 masked_fraction: 0.300061
+epoch 31 loss: 0.459914 masked_fraction: 0.300061
+epoch 32 loss: 0.459552 masked_fraction: 0.300005
+epoch 33 loss: 0.457765 masked_fraction: 0.300110
+epoch 34 loss: 0.457442 masked_fraction: 0.299992
+epoch 35 loss: 0.456090 masked_fraction: 0.300145
+epoch 36 loss: 0.457063 masked_fraction: 0.299914
+epoch 37 loss: 0.456462 masked_fraction: 0.300064
+epoch 38 loss: 0.454732 masked_fraction: 0.300453
+epoch 39 loss: 0.454161 masked_fraction: 0.299956
+epoch 40 loss: 0.454250 masked_fraction: 0.299983
+epoch 41 loss: 0.452315 masked_fraction: 0.300213
+epoch 42 loss: 0.451883 masked_fraction: 0.300066
+epoch 43 loss: 0.450834 masked_fraction: 0.299970
+epoch 44 loss: 0.450116 masked_fraction: 0.300097
+epoch 45 loss: 0.449923 masked_fraction: 0.299864
+epoch 46 loss: 0.451280 masked_fraction: 0.299821
+epoch 47 loss: 0.450143 masked_fraction: 0.299912
+epoch 48 loss: 0.447864 masked_fraction: 0.300214
+epoch 49 loss: 0.448686 masked_fraction: 0.300033
+epoch 50 loss: 0.448934 masked_fraction: 0.300030
+epoch 51 loss: 0.447311 masked_fraction: 0.300175
+epoch 52 loss: 0.446922 masked_fraction: 0.299786
+Early stopping after 54 epochs
+Masking config: mask_mode=per_instance mask_rate=0.3 dropout=0.1
+naive model trained. GAE training time: 93.6s
+feedback sample nums: 63; test sample nums: 147
+Using the naive model / the model with default scorer for evaluation.
+res_all:  [0.6803 0.7687 0.8299 0.8571 0.8844]
+Using the model with feedback for evaluation.
+Freeze the GAE parameters: True
+epoch 0 loss: 0.39446520805358887
+res_all:  [0.7007 0.7891 0.8367 0.8639 0.898 ]
+PASS_METRICS {"dataset": "D1", "run_index": 4, "mask_mode": "per_instance", "mask_rate": 0.3, "dropout": 0.1, "actual_masked_fraction_mean": 0.30000624015698907, "gae_epochs_done": 54, "feedback_epochs_done": 5, "naive": {"a_at_1": 0.6803, "a_at_3": 0.8299, "a_at_5": 0.8844, "avg_at_5": 0.8040800000000001, "recall_at_1_to_5": [0.6803, 0.7687, 0.8299, 0.8571, 0.8844]}, "feedback": {"a_at_1": 0.7007, "a_at_3": 0.8367, "a_at_5": 0.898, "avg_at_5": 0.81768, "recall_at_1_to_5": [0.7007, 0.7891, 0.8367, 0.8639, 0.898]}}
+Done. Artifacts in /content/DeepHunt-TAImp/res_colab_exp_b/D1/run_4
