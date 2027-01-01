@@ -1,0 +1,2 @@
+epoch_cap,n_runs,final_gae_loss_mean,final_gae_loss_std,naive_a1_mean,naive_a1_std,naive_a3_mean,naive_a3_std,naive_a5_mean,naive_a5_std,naive_avg5_mean,naive_avg5_std,feedback_a1_mean,feedback_a1_std,feedback_a3_mean,feedback_a3_std,feedback_a5_mean,feedback_a5_std,feedback_avg5_mean,feedback_avg5_std,gae_train_sec_mean,gae_train_sec_std,evaluate_sec_mean,evaluate_sec_std,total_sec_mean,total_sec_std
+3,1,0.355783,0.0,0.7755,0.0,0.898,0.0,0.9592,0.0,0.88982,0.0,0.7891,0.0,0.898,0.0,0.966,0.0,0.89526,0.0,8.41,0.0,33.65,0.0,42.06,0.0

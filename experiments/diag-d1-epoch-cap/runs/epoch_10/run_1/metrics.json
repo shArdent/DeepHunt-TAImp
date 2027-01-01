@@ -1,0 +1,47 @@
+{
+  "dataset": "D1",
+  "epoch_cap": 10,
+  "run_id": 1,
+  "seed": -1,
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "torch": "2.4.0+cu121",
+  "dgl": "2.4.0+cu121",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "gae_epochs_requested": 10,
+  "gae_epochs_done": 10,
+  "feedback_epochs_done": 5,
+  "final_gae_loss": 0.35171598221285866,
+  "naive": {
+    "a_at_1": 0.7755,
+    "a_at_3": 0.898,
+    "a_at_5": 0.9592,
+    "avg_at_5": 0.8898199999999999,
+    "recall_at_1_to_5": [
+      0.7755,
+      0.8776,
+      0.898,
+      0.9388,
+      0.9592
+    ]
+  },
+  "feedback": {
+    "a_at_1": 0.7959,
+    "a_at_3": 0.898,
+    "a_at_5": 0.966,
+    "avg_at_5": 0.8966200000000001,
+    "recall_at_1_to_5": [
+      0.7959,
+      0.8776,
+      0.898,
+      0.9456,
+      0.966
+    ]
+  },
+  "timings_sec": {
+    "gae_train": 18.74,
+    "evaluate": 33.92,
+    "total": 52.66
+  }
+}

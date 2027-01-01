@@ -1,0 +1,25 @@
+=== Diagnostic D1 epoch cap=8 run=3 ===
+Device: cuda
+GPU: Tesla T4
+torch: 2.4.0+cu121 | dgl: 2.4.0+cu121 | numpy: 1.26.4
+seed: -1
+/content/deephunt-env-24/lib/python3.11/site-packages/torch/storage.py:414: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(io.BytesIO(b))
+train samples num: 3714
+epoch 0 loss: 0.7803692440528655
+epoch 1 loss: 0.3579046297713188
+epoch 2 loss: 0.3491719010691185
+epoch 3 loss: 0.36004381841522154
+epoch 4 loss: 0.35760358843089496
+epoch 5 loss: 0.35327659850403414
+epoch 6 loss: 0.3542040388631282
+epoch 7 loss: 0.35107311505382344
+feedback sample nums: 63; test sample nums: 147
+Using the naive model / the model with default scorer for evaluation.
+res_all:  [0.7755 0.8776 0.898  0.9388 0.9592]
+Using the model with feedback for evaluation.
+Freeze the GAE parameters: True
+epoch 0 loss: 0.32141675241291523
+res_all:  [0.7959 0.8707 0.898  0.9456 0.966 ]
+PASS_METRICS {"epoch_cap": 8, "run_id": 3, "final_gae_loss": 0.35107311505382344, "naive": {"a_at_1": 0.7755, "a_at_3": 0.898, "a_at_5": 0.9592, "avg_at_5": 0.8898199999999999, "recall_at_1_to_5": [0.7755, 0.8776, 0.898, 0.9388, 0.9592]}, "feedback": {"a_at_1": 0.7959, "a_at_3": 0.898, "a_at_5": 0.966, "avg_at_5": 0.89524, "recall_at_1_to_5": [0.7959, 0.8707, 0.898, 0.9456, 0.966]}, "timings_sec": {"gae_train": 14.96, "evaluate": 34.14, "total": 49.1}}
+Done. Artifacts in /content/DeepHunt-TAImp/experiments/diag-d1-epoch-cap/runs/epoch_08/run_3
