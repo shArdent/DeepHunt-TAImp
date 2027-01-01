@@ -204,13 +204,14 @@ def check_decoupled_dropout_and_mask():
 
 
 def sha256_file(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # Git may check text files out with CRLF on Windows; hash logical LF content.
+    return hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
 
 
 def check_config_isolation():
     expected_hashes = {
-        'D1.yaml': '22f05aa4032e7fe8bdfdc75253fe23241a56525e372b803cf88d382fb6b423c5',
-        'D2.yaml': '6df3a5295cf3b5548fbdf70063890ea2d723323d388d2a0952f2de2742c6dd61',
+        'D1.yaml': 'cce0f285703996d3ecb2406c6c0287a63625c5612e4c27fc89bbc94a046064ce',
+        'D2.yaml': 'c78bd574cf7294acfe3b5c379820c986cd90e36a73f39ff9bd8fbe5ab3ec25e6',
     }
     for filename, expected_hash in expected_hashes.items():
         actual_hash = sha256_file(ROOT / 'config' / filename)
