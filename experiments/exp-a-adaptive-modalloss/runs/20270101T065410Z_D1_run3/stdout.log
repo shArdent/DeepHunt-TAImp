@@ -1,0 +1,31 @@
+Run ID: 20270101T065410Z_D1_run3
+Device: cuda
+GPU: Tesla T4
+torch: 2.4.0+cu121 | dgl: 2.4.0+cu121 | numpy: 1.26.4
+Output dir: /content/DeepHunt-TAImp/experiments/exp-a-adaptive-modalloss/runs/20270101T065410Z_D1_run3
+Config: train_samples_num='whole', gae_epochs=1000, feedback_epochs=5, seed=-1
+/content/deephunt-env-24/lib/python3.11/site-packages/torch/storage.py:414: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(io.BytesIO(b))
+load samples.
+train samples num: 3714, aug_multiple: 3
+epoch 0 adaptive_loss: 0.840444 raw_modal_loss: 1.015096 weights: [1.1667385544268083, 1.1386377543838575, 1.1203468435147381, 1.1313666571635812]
+epoch 1 adaptive_loss: -0.423648 raw_modal_loss: 0.353267 weights: [1.3940244267313093, 1.3572441865133138, 1.3241437316680544, 1.3420584509492712]
+epoch 2 adaptive_loss: -1.021103 raw_modal_loss: 0.358714 weights: [1.6544558270818979, 1.61680821488599, 1.5661778193515974, 1.591089366654867]
+epoch 3 adaptive_loss: -1.623019 raw_modal_loss: 0.348115 weights: [1.9546485766409443, 1.9235115597609629, 1.8530716145998294, 1.8858666813396938]
+epoch 4 adaptive_loss: -2.171640 raw_modal_loss: 0.354278 weights: [2.296194051645562, 2.2860948355008817, 2.1860131354461227, 2.227637321871499]
+epoch 5 adaptive_loss: -2.700247 raw_modal_loss: 0.354073 weights: [2.6768829939112253, 2.7123618353788097, 2.5697015920939967, 2.624008271784273]
+epoch 6 adaptive_loss: -3.210856 raw_modal_loss: 0.348558 weights: [3.0963610457277078, 3.212722754583168, 3.021693143907013, 3.0761008260289846]
+epoch 7 adaptive_loss: -3.667408 raw_modal_loss: 0.349972 weights: [3.5522657352562006, 3.7945911805320196, 3.5291936496832412, 3.5927366608924642]
+epoch 8 adaptive_loss: -4.090995 raw_modal_loss: 0.348974 weights: [4.036420660134853, 4.469300197889107, 4.091946044137252, 4.180811120700753]
+Early stopping after 9 epochs
+Final adaptive weights: [4.036420660134853, 4.469300197889107, 4.091946044137252, 4.180811120700753]
+naive model trained. GAE training time: 18.8s
+feedback sample nums: 63; test sample nums: 147
+Using the naive model / the model with default scorer for evaluation.
+res_all:  [0.7687 0.8639 0.8912 0.932  0.9524]
+Using the model with feedback for evaluation.
+Freeze the GAE parameters: True
+epoch 0 loss: 0.32137136720120907
+res_all:  [0.7823 0.8776 0.898  0.932  0.966 ]
+PASS_METRICS {"run_id": "20270101T065410Z_D1_run3", "dataset": "D1", "run_index": 3, "gae_epochs_done": 9, "feedback_epochs_done": 5, "modal_loss_weights": [4.036420660134853, 4.469300197889107, 4.091946044137252, 4.180811120700753], "naive": {"a_at_1": 0.7687, "a_at_3": 0.8912, "a_at_5": 0.9524, "avg_at_5": 0.88164, "recall_at_1_to_5": [0.7687, 0.8639, 0.8912, 0.932, 0.9524]}, "feedback": {"a_at_1": 0.7823, "a_at_3": 0.898, "a_at_5": 0.966, "avg_at_5": 0.89118, "recall_at_1_to_5": [0.7823, 0.8776, 0.898, 0.932, 0.966]}, "timings_sec": {"gae_train": 18.81, "evaluate": 39.96, "total": 58.77}}
+Done. Artifacts in /content/DeepHunt-TAImp/experiments/exp-a-adaptive-modalloss/runs/20270101T065410Z_D1_run3

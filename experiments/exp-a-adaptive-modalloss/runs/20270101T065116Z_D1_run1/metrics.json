@@ -1,0 +1,133 @@
+{
+  "run_id": "20270101T065116Z_D1_run1",
+  "dataset": "D1",
+  "run_index": 1,
+  "seed": -1,
+  "status": "completed",
+  "source_commit": "60a46b8d6b957b8c5c3e3c06368053bdcb7654a4",
+  "code_sha256": {
+    "models/layers.py": "0c187e8710fb43c1226783bf650dc9c87b58848efb1826997d01245470f80d1c",
+    "models/train.py": "31cb9a57cddacc6257dc6d47b6ea495bb665eb27e60a28b3cd355b3f2035905d",
+    "run_exp_a.py": "4592652a27fe2397101b4789a2f2b51e37bd69ec93e11a2de939cd19356a865c"
+  },
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "torch": "2.4.0+cu121",
+  "dgl": "2.4.0+cu121",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "seed_was_applied": false,
+  "eval_feedback": false,
+  "train_samples_num": 3714,
+  "gae_epochs_config": 1000,
+  "gae_epochs_done": 23,
+  "feedback_epochs_config": 5,
+  "feedback_epochs_done": 5,
+  "aug_multiple": 3,
+  "loss": {
+    "criterion": "AdaptiveModalLoss",
+    "clamp_min": -3.0,
+    "clamp_max": 3.0,
+    "final_adaptive_loss": -6.244129818038078,
+    "final_raw_modal_loss": 0.3364218258756702,
+    "final_log_vars": [
+      -1.977413296699524,
+      -3.0,
+      -2.506636142730713,
+      -2.5278637409210205
+    ]
+  },
+  "modal_loss_weights": [
+    7.2240323678173946,
+    20.085536923187668,
+    12.2636075725196,
+    12.52671721943241
+  ],
+  "weights_by_span": [
+    {
+      "span_index": 0,
+      "start": 0,
+      "end": 52,
+      "width": 53,
+      "log_var": -1.977413296699524,
+      "weight": 7.2240323678173946
+    },
+    {
+      "span_index": 1,
+      "start": 73,
+      "end": 129,
+      "width": 57,
+      "log_var": -3.0,
+      "weight": 20.085536923187668
+    },
+    {
+      "span_index": 2,
+      "start": 53,
+      "end": 61,
+      "width": 9,
+      "log_var": -2.506636142730713,
+      "weight": 12.2636075725196
+    },
+    {
+      "span_index": 3,
+      "start": 62,
+      "end": 72,
+      "width": 11,
+      "log_var": -2.5278637409210205,
+      "weight": 12.52671721943241
+    }
+  ],
+  "naive": {
+    "a_at_1": 0.7619,
+    "a_at_3": 0.8707,
+    "a_at_5": 0.9388,
+    "avg_at_5": 0.86394,
+    "recall_at_1_to_5": [
+      0.7619,
+      0.8367,
+      0.8707,
+      0.9116,
+      0.9388
+    ]
+  },
+  "feedback": {
+    "a_at_1": 0.7687,
+    "a_at_3": 0.898,
+    "a_at_5": 0.9524,
+    "avg_at_5": 0.8789200000000001,
+    "recall_at_1_to_5": [
+      0.7687,
+      0.8435,
+      0.898,
+      0.932,
+      0.9524
+    ]
+  },
+  "res": {
+    "naive_res_all": [
+      0.7619,
+      0.8367,
+      0.8707,
+      0.9116,
+      0.9388
+    ],
+    "fd_res_all": [
+      0.7687,
+      0.8435,
+      0.898,
+      0.932,
+      0.9524
+    ]
+  },
+  "avg5": {
+    "naive": 0.86394,
+    "fd": 0.8789200000000001
+  },
+  "timings_sec": {
+    "gae_train": 45.54,
+    "evaluate": 38.59,
+    "total": 84.13
+  },
+  "started_at_utc": "2027-01-01T06:51:20.466541+00:00",
+  "finished_at_utc": "2027-01-01T06:52:49.284837+00:00"
+}

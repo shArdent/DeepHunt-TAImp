@@ -1,0 +1,23 @@
+{
+  "run_id": "20270101T065838Z_D2_run1",
+  "dataset": "D2",
+  "run_index": 1,
+  "seed": -1,
+  "status": "completed",
+  "started_at_utc": "2027-01-01T06:58:41.494793+00:00",
+  "source_commit": "60a46b8d6b957b8c5c3e3c06368053bdcb7654a4",
+  "code_sha256": {
+    "models/layers.py": "0c187e8710fb43c1226783bf650dc9c87b58848efb1826997d01245470f80d1c",
+    "models/train.py": "31cb9a57cddacc6257dc6d47b6ea495bb665eb27e60a28b3cd355b3f2035905d",
+    "run_exp_a.py": "4592652a27fe2397101b4789a2f2b51e37bd69ec93e11a2de939cd19356a865c"
+  },
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+  "torch": "2.4.0+cu121",
+  "dgl": "2.4.0+cu121",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "config_path": "config/D2.yaml",
+  "finished_at_utc": "2027-01-01T06:59:30.138992+00:00"
+}

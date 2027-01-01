@@ -12,8 +12,9 @@ Adaptive ModalLoss (uncertainty weighting)**.
 ## Status
 
 - Implementation and unit verification: complete.
-- Five-run D1/D2 training: **not launched**. No performance numbers are
-  recorded until that phase is explicitly approved.
+- Five-run D1/D2 training: complete (10/10 runs, no failures).
+- Results and findings: `docs/experiments/EXP-A-adaptive-modalloss.md`.
+- Per-run metrics: `runs.csv`; raw run artifacts: `runs/<run_id>/`.
 
 ## Run artifact layout
 

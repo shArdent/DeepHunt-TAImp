@@ -1,0 +1,44 @@
+Run ID: 20270101T065709Z_D1_run5
+Device: cuda
+GPU: Tesla T4
+torch: 2.4.0+cu121 | dgl: 2.4.0+cu121 | numpy: 1.26.4
+Output dir: /content/DeepHunt-TAImp/experiments/exp-a-adaptive-modalloss/runs/20270101T065709Z_D1_run5
+Config: train_samples_num='whole', gae_epochs=1000, feedback_epochs=5, seed=-1
+/content/deephunt-env-24/lib/python3.11/site-packages/torch/storage.py:414: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(io.BytesIO(b))
+load samples.
+train samples num: 3714, aug_multiple: 3
+epoch 0 adaptive_loss: 0.474279 raw_modal_loss: 0.719089 weights: [1.1471626412130407, 1.1742427198862146, 1.191133375605749, 1.1665740098192288]
+epoch 1 adaptive_loss: -0.524335 raw_modal_loss: 0.357661 weights: [1.3637773311155816, 1.4054235367038916, 1.42332938323356, 1.3928807422838105]
+epoch 2 adaptive_loss: -1.127394 raw_modal_loss: 0.364302 weights: [1.6157741660365808, 1.6778018030873294, 1.6922597289861518, 1.6558769609840487]
+epoch 3 adaptive_loss: -1.719244 raw_modal_loss: 0.360005 weights: [1.9060392522462521, 1.998762279274267, 2.0043967382104277, 1.9667202012888925]
+epoch 4 adaptive_loss: -2.294218 raw_modal_loss: 0.352197 weights: [2.236885700352789, 2.376880271214162, 2.370870317044066, 2.3284037693324637]
+epoch 5 adaptive_loss: -2.844214 raw_modal_loss: 0.344390 weights: [2.6130292860491733, 2.8212782988012575, 2.7922686339403784, 2.7527582310821836]
+epoch 6 adaptive_loss: -3.322449 raw_modal_loss: 0.350988 weights: [3.0233790548522297, 3.340959558018948, 3.2698449566722787, 3.235812087736267]
+epoch 7 adaptive_loss: -3.789537 raw_modal_loss: 0.347486 weights: [3.4713263608083293, 3.9452194966116445, 3.8178005051872628, 3.7808727249322414]
+epoch 8 adaptive_loss: -4.193163 raw_modal_loss: 0.350347 weights: [3.9378684036501683, 4.647448788319496, 4.423655416187416, 4.393519231673543]
+epoch 9 adaptive_loss: -4.607881 raw_modal_loss: 0.340293 weights: [4.438079504397301, 5.453496677807617, 5.091846249729492, 5.085692003816602]
+epoch 10 adaptive_loss: -4.924226 raw_modal_loss: 0.343296 weights: [4.929380367397835, 6.377564614177107, 5.829982268481717, 5.818332718758566]
+epoch 11 adaptive_loss: -5.180284 raw_modal_loss: 0.346764 weights: [5.403142476139976, 7.418607457929015, 6.590684359334733, 6.567843724155357]
+epoch 12 adaptive_loss: -5.473935 raw_modal_loss: 0.338119 weights: [5.819731183003947, 8.578733313497274, 7.448356914676557, 7.363714607182946]
+epoch 13 adaptive_loss: -5.628136 raw_modal_loss: 0.343619 weights: [6.18153843240688, 9.846859075639882, 8.2310335230461, 8.191679110794677]
+epoch 14 adaptive_loss: -5.783154 raw_modal_loss: 0.343385 weights: [6.4626866238206855, 11.210026546544793, 9.011670161535442, 8.96866032921458]
+epoch 15 adaptive_loss: -5.960893 raw_modal_loss: 0.336883 weights: [6.707318179204409, 12.67519411226852, 9.842009975212658, 9.675568217348985]
+epoch 16 adaptive_loss: -6.083682 raw_modal_loss: 0.332506 weights: [6.952345232978117, 14.229246015298289, 10.401129597147786, 10.475503742163715]
+epoch 17 adaptive_loss: -6.141120 raw_modal_loss: 0.336384 weights: [7.017025864780694, 15.783517629136954, 10.993118513800146, 11.122619708852463]
+epoch 18 adaptive_loss: -6.171722 raw_modal_loss: 0.337333 weights: [7.09412023451753, 17.36632035390399, 11.387378667049168, 11.599849308615642]
+epoch 19 adaptive_loss: -6.193651 raw_modal_loss: 0.338425 weights: [7.128661489874861, 18.78163344569924, 11.785537791957132, 11.844614401487044]
+epoch 20 adaptive_loss: -6.273871 raw_modal_loss: 0.332832 weights: [7.221073987550781, 20.085536923187668, 12.082741780041449, 12.199808555887365]
+epoch 21 adaptive_loss: -6.246786 raw_modal_loss: 0.337047 weights: [7.2106612870655145, 20.085536923187668, 12.261663351841923, 12.381983891311192]
+Early stopping after 22 epochs
+Final adaptive weights: [7.2106612870655145, 20.085536923187668, 12.261663351841923, 12.381983891311192]
+naive model trained. GAE training time: 45.1s
+feedback sample nums: 63; test sample nums: 147
+Using the naive model / the model with default scorer for evaluation.
+res_all:  [0.7687 0.8367 0.8776 0.9184 0.9388]
+Using the model with feedback for evaluation.
+Freeze the GAE parameters: True
+epoch 0 loss: 0.32338028587400913
+res_all:  [0.7755 0.8435 0.8912 0.9252 0.9456]
+PASS_METRICS {"run_id": "20270101T065709Z_D1_run5", "dataset": "D1", "run_index": 5, "gae_epochs_done": 22, "feedback_epochs_done": 5, "modal_loss_weights": [7.2106612870655145, 20.085536923187668, 12.261663351841923, 12.381983891311192], "naive": {"a_at_1": 0.7687, "a_at_3": 0.8776, "a_at_5": 0.9388, "avg_at_5": 0.86804, "recall_at_1_to_5": [0.7687, 0.8367, 0.8776, 0.9184, 0.9388]}, "feedback": {"a_at_1": 0.7755, "a_at_3": 0.8912, "a_at_5": 0.9456, "avg_at_5": 0.8762000000000001, "recall_at_1_to_5": [0.7755, 0.8435, 0.8912, 0.9252, 0.9456]}, "timings_sec": {"gae_train": 45.07, "evaluate": 37.69, "total": 82.76}}
+Done. Artifacts in /content/DeepHunt-TAImp/experiments/exp-a-adaptive-modalloss/runs/20270101T065709Z_D1_run5

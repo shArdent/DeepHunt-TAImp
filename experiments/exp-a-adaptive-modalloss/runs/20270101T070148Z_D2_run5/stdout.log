@@ -1,0 +1,36 @@
+Run ID: 20270101T070148Z_D2_run5
+Device: cuda
+GPU: Tesla T4
+torch: 2.4.0+cu121 | dgl: 2.4.0+cu121 | numpy: 1.26.4
+Output dir: /content/DeepHunt-TAImp/experiments/exp-a-adaptive-modalloss/runs/20270101T070148Z_D2_run5
+Config: train_samples_num='whole', gae_epochs=1000, feedback_epochs=50, seed=-1
+/content/deephunt-env-24/lib/python3.11/site-packages/torch/storage.py:414: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(io.BytesIO(b))
+load samples.
+train samples num: 12297, aug_multiple: 1
+epoch 0 adaptive_loss: 0.124867 raw_modal_loss: 0.257483 weights: [1.1035797927798563, 1.100290608286472, 1.1024464363483861]
+epoch 1 adaptive_loss: -0.189663 raw_modal_loss: 0.212948 weights: [1.216652620940126, 1.2117619364078673, 1.214969280622433]
+epoch 2 adaptive_loss: -0.452352 raw_modal_loss: 0.214461 weights: [1.340393751744352, 1.3303921310316433, 1.3385634396098516]
+epoch 3 adaptive_loss: -0.698841 raw_modal_loss: 0.223483 weights: [1.4759075330776665, 1.4578923668722794, 1.4747951200648677]
+epoch 4 adaptive_loss: -0.957365 raw_modal_loss: 0.220037 weights: [1.6246060317393494, 1.5950693054338558, 1.6247143926722232]
+epoch 5 adaptive_loss: -1.222932 raw_modal_loss: 0.210585 weights: [1.7872012808846394, 1.7454942803291111, 1.7890160112489197]
+epoch 6 adaptive_loss: -1.467707 raw_modal_loss: 0.211841 weights: [1.9655268545935654, 1.9075113951536953, 1.969339240889854]
+epoch 7 adaptive_loss: -1.677541 raw_modal_loss: 0.227361 weights: [2.161036656980306, 2.0699353324134306, 2.1683948080544653]
+epoch 8 adaptive_loss: -1.984176 raw_modal_loss: 0.193341 weights: [2.3739065727455855, 2.2621733763994936, 2.3862767051603164]
+epoch 9 adaptive_loss: -2.154279 raw_modal_loss: 0.220812 weights: [2.6065379698113484, 2.453112685997441, 2.625293124751201]
+epoch 10 adaptive_loss: -2.363892 raw_modal_loss: 0.225161 weights: [2.8607379924163046, 2.638717923742169, 2.8872779673490045]
+epoch 11 adaptive_loss: -2.582980 raw_modal_loss: 0.223017 weights: [3.1372793196395485, 2.841770506349353, 3.1757033692320054]
+epoch 12 adaptive_loss: -2.798833 raw_modal_loss: 0.219955 weights: [3.4371270038515873, 3.0500801111232656, 3.4911748030992413]
+epoch 13 adaptive_loss: -3.048236 raw_modal_loss: 0.205243 weights: [3.763529891461725, 3.2790590466019074, 3.8358863336078435]
+Early stopping after 14 epochs
+Final adaptive weights: [3.763529891461725, 3.2790590466019074, 3.8358863336078435]
+naive model trained. GAE training time: 18.4s
+feedback sample nums: 39; test sample nums: 94
+Using the naive model / the model with default scorer for evaluation.
+res_all:  [0.4468 0.6702 0.766  0.8298 0.9043]
+Using the model with feedback for evaluation.
+Freeze the GAE parameters: True
+epoch 0 loss: 0.5902117773890495
+res_all:  [0.7979 0.8936 0.9362 0.9468 0.9468]
+PASS_METRICS {"run_id": "20270101T070148Z_D2_run5", "dataset": "D2", "run_index": 5, "gae_epochs_done": 14, "feedback_epochs_done": 50, "modal_loss_weights": [3.763529891461725, 3.2790590466019074, 3.8358863336078435], "naive": {"a_at_1": 0.4468, "a_at_3": 0.766, "a_at_5": 0.9043, "avg_at_5": 0.7234200000000001, "recall_at_1_to_5": [0.4468, 0.6702, 0.766, 0.8298, 0.9043]}, "feedback": {"a_at_1": 0.7979, "a_at_3": 0.9362, "a_at_5": 0.9468, "avg_at_5": 0.9042600000000001, "recall_at_1_to_5": [0.7979, 0.8936, 0.9362, 0.9468, 0.9468]}, "timings_sec": {"gae_train": 18.43, "evaluate": 23.03, "total": 41.46}}
+Done. Artifacts in /content/DeepHunt-TAImp/experiments/exp-a-adaptive-modalloss/runs/20270101T070148Z_D2_run5
