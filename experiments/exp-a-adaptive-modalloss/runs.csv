@@ -1,0 +1,1 @@
+run_id,started_at_utc,finished_at_utc,dataset,run_index,seed,git_commit,status,gae_epochs_done,feedback_epochs_done,a_at_1_naive,a_at_3_naive,a_at_5_naive,avg_at_5_naive,a_at_1_feedback,a_at_3_feedback,a_at_5_feedback,avg_at_5_feedback,weights_json,artifacts_dir
