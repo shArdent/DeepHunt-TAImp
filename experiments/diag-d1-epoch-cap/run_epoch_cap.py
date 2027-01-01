@@ -16,6 +16,7 @@ import statistics
 import subprocess
 import sys
 import time
+import warnings
 from pathlib import Path
 
 import dgl
@@ -24,6 +25,8 @@ import pandas as pd
 import torch
 import torch.nn as nn
 import yaml
+
+warnings.filterwarnings('ignore', message='To copy construct from a tensor.*')
 
 SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parents[2]
